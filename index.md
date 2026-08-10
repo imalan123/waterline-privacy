@@ -3,7 +3,7 @@
 **Last updated: 9 August 2026**
 
 Waterline does not collect your data. There is no account, no server, and no analytics.
-Everything you log stays on your device.
+Everything you log — and everything it reads from Apple Health — stays on your device.
 
 This policy describes what the app does. It is written to be checkable against the app's
 behaviour rather than to be broad enough to cover anything we might do later.
@@ -29,19 +29,48 @@ offline. It contains no personal information.
 
 ## Apple Health
 
-If — and only if — you turn on **Sync with Health** in Settings, Waterline **writes** each
-drink you log to Apple Health as a water (`dietaryWater`) sample.
+Waterline can use Apple Health in two separate, independent ways. **Both are optional and
+off until you turn them on**, each asks for its own permission, and you can decline either
+and keep using the app — nothing about logging drinks, reminders or your goal depends on
+Health.
 
-- Waterline **never reads** anything from Health. The app requests write permission only.
-  It cannot see your steps, weight, heart rate, or any other health data, and does not ask
-  to.
-- Health data is **never** transmitted off your device, **never** used for advertising or
-  marketing, **never** shared or sold, and **never** stored in iCloud by this app.
-- You can turn Health sync off in Waterline's Settings at any time, and revoke access
-  entirely in the Health app under **Sharing → Apps**. Turning sync off stops new samples
-  being written; samples already written remain yours, in Health, until you delete them
-  there.
-- If you delete a drink in Waterline, the app removes the matching Health sample.
+### Writing your drinks to Health
+
+If you turn on **Sync with Health**, Waterline writes each drink you log to Apple Health as
+a water (`dietaryWater`) sample, so your water appears alongside the rest of your data.
+
+If you delete a drink in Waterline, the app deletes the matching Health sample. Turning the
+sync off stops new samples being written; samples already written stay yours, in Health,
+until you remove them there.
+
+### Reading metrics to estimate what you need
+
+If you turn on the hydration estimate, Waterline reads the following from Health to
+calculate how much water to suggest:
+
+| Read | Used for |
+|---|---|
+| Body mass | the size-based part of the estimate |
+| Active and resting energy | how active your day has been |
+| Workouts, heart rate, walking + running distance | estimating fluid lost to sweat |
+| Resting heart rate | context alongside your intake |
+| Sleep analysis | a note when you have slept unusually little |
+| Date of birth, biological sex | inputs the published estimation equations require |
+
+**What happens to that data:** it is read from Health on your device, used immediately to
+compute the numbers you see, and held only in memory. Waterline does **not** copy it into
+its own storage, does not include it in the CSV export, and does not retain it after the
+app closes. Each time the estimate is shown, it is read fresh.
+
+### Applying to both
+
+- Health data is **never** transmitted off your device — Waterline has no server, makes no
+  network requests, and contains no third-party code that could send it anywhere.
+- Health data is **never** used for advertising or marketing, **never** shared, and
+  **never** sold.
+- Waterline does **not** store Health data in iCloud.
+- You can change or revoke either permission at any time in the Health app under
+  **Sharing → Apps → Waterline**, or turn the features off in Waterline's own Settings.
 
 ## Purchases
 
