@@ -1,9 +1,10 @@
 # Privacy Policy — Waterline
 
-**Last updated: 9 August 2026**
+**Last updated: 15 August 2026**
 
 Waterline does not collect your data. There is no account, no server, and no analytics.
-Everything you log — and everything it reads from Apple Health — stays on your device.
+Everything you log stays on your device and in **your own iCloud** — never on any server of
+ours, because we do not have one.
 
 This policy describes what the app does. It is written to be checkable against the app's
 behaviour rather than to be broad enough to cover anything we might do later.
@@ -11,9 +12,22 @@ behaviour rather than to be broad enough to cover anything we might do later.
 ## What is stored, and where
 
 Waterline stores the drinks you log, your daily goal, your containers, your unit
-preference and your reminder schedule **on your device**, in the app's own container. That
-container is included in your device backup (iCloud or local), which is the only way any
-of it leaves your device — and it is encrypted and controlled by Apple's backup, not by us.
+preference and your reminder schedule in the app's own container on your device.
+
+**That container is also mirrored to your private iCloud database**, so the same log appears
+on your other devices signed in to the same Apple Account. This is what makes a new iPhone
+open with your history already in it. Three things are true of that copy and worth stating
+plainly:
+
+- It is in **your** iCloud, in the private database of the app's container. It is not on a
+  server we run, and we have no key, no console and no way to read it.
+- It is not a backup we take. It is Apple's sync, using your storage and your account, and
+  it obeys whatever you have set for Waterline under Settings › your name › iCloud.
+- If it cannot be reached — no iCloud account, or sync turned off for this app — the app
+  works exactly as before, entirely on the device. Nothing is lost and nothing is refused.
+
+The app's container is separately included in your device backup, iCloud or local, which is
+encrypted and controlled by Apple's backup rather than by us.
 
 The app also stores a small record in the device Keychain used to verify your Pro purchase
 offline. It contains no personal information.
@@ -64,11 +78,17 @@ app closes. Each time the estimate is shown, it is read fresh.
 
 ### Applying to both
 
-- Health data is **never** transmitted off your device — Waterline has no server, makes no
-  network requests, and contains no third-party code that could send it anywhere.
+- Health data is **never** sent to us. Waterline has no server, makes no network requests,
+  and contains no third-party code that could send it anywhere.
 - Health data is **never** used for advertising or marketing, **never** shared, and
   **never** sold.
-- Waterline does **not** store Health data in iCloud.
+- The body, workout, sleep and heart-rate figures Waterline reads are **not** stored in
+  iCloud. They are held in memory for the screen that shows them and read fresh next time.
+- **One exception, stated because it would otherwise be a surprise.** If you use the
+  one-time import to bring water you had already logged in Health into Waterline, those
+  drinks become part of your Waterline log — and your Waterline log is mirrored to your own
+  private iCloud like the rest of it. Nothing else read from Health is treated that way, and
+  the destination is still your iCloud rather than any server of ours.
 - You can change or revoke either permission at any time in the Health app under
   **Sharing → Apps → Waterline**, or turn the features off in Waterline's own Settings.
 
@@ -83,8 +103,12 @@ handling of your purchase is covered by
 ## Notifications
 
 Reminders are **local notifications**, scheduled on your device by the app. Nothing is sent
-to a server and no push service is used. Notification text never contains anything you have
-typed. You can turn reminders off in the app, or revoke permission in iOS Settings.
+to a server, and notification text never contains anything you have typed. You can turn
+reminders off in the app, or revoke permission in iOS Settings.
+
+The app does register with Apple's push service, so iCloud can tell it when another of your
+devices has logged a drink. No message content is involved, no notification is shown, and
+nothing reaches us — the device token goes to Apple.
 
 ## Export
 
